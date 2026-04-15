@@ -1,0 +1,236 @@
+/* ── RESET & BASE ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── DARK MODE ── */
+body.dark {
+  background-color: #1a1a2e;
+  color: #eee;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #4f46e5;
+  padding: 1rem 2rem;
+  color: white;
+}
+
+.navbar h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.navbar button {
+  background: white;
+  color: #4f46e5;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ── SUMMARY CARDS ── */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+body.dark .card {
+  background: #16213e;
+}
+
+.card p {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.card h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.balance h2 { color: #4f46e5; }
+.income h2  { color: #10b981; }
+.expense h2 { color: #ef4444; }
+
+/* ── FORM SECTION ── */
+.form-section {
+  background: white;
+  margin: 0 2rem 1.5rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+body.dark .form-section {
+  background: #16213e;
+}
+
+.form-section h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-group input,
+.form-group select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #f9f9f9;
+  color: #333;
+  flex: 1;
+  min-width: 140px;
+}
+
+body.dark .form-group input,
+body.dark .form-group select {
+  background: #0f3460;
+  border-color: #444;
+  color: #eee;
+}
+
+.form-group button {
+  padding: 8px 24px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-group button:hover {
+  background: #4338ca;
+}
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 1.5rem;
+  padding: 0 2rem 2rem;
+}
+
+.chart-box,
+.history-box {
+  background: white;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+body.dark .chart-box,
+body.dark .history-box {
+  background: #16213e;
+}
+
+.chart-box h2,
+.history-box h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ── TRANSACTION LIST ── */
+.txn-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+body.dark .txn-item {
+  border-bottom: 1px solid #2a2a4a;
+}
+
+.txn-info span {
+  display: block;
+  font-size: 13px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.txn-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.txn-amount {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.txn-amount.income { color: #10b981; }
+.txn-amount.expense { color: #ef4444; }
+
+.txn-item button {
+  background: none;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.txn-item button:hover {
+  color: #ef4444;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #aaa;
+  font-size: 14px;
+  padding: 2rem 0;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .summary {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .form-section {
+    margin: 0 1rem 1rem;
+  }
+
+  .main-content {
+    grid-template-columns: 1fr;
+    padding: 0 1rem 1rem;
+  }
+}
